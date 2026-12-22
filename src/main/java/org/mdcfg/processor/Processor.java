@@ -3,11 +3,11 @@
  */
 package org.mdcfg.processor;
 
-import org.apache.commons.lang3.tuple.Pair;
 import org.mdcfg.exceptions.MdcException;
 import org.mdcfg.model.Hook;
 import org.mdcfg.model.Property;
 import org.mdcfg.model.Config;
+import org.mdcfg.utils.Pair;
 import org.mdcfg.utils.SourceUtils;
 
 import java.util.*;

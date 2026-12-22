@@ -16,7 +16,8 @@ import org.junit.runners.Suite;
         AliasTest.class,
         EnablingTest.class,
         AutoUpdateTest.class,
-        CaseSensitivityTest.class
+        CaseSensitivityTest.class,
+        StringUtilsTest.class
 })
 public class TestSuite {
 }

@@ -6,9 +6,9 @@ package org.mdcfg.model;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
-import org.apache.commons.lang3.StringUtils;
 import org.mdcfg.provider.MdcContext;
 import org.mdcfg.utils.ProviderUtils;
+import org.mdcfg.utils.StringUtils;
 
 import java.util.List;
 

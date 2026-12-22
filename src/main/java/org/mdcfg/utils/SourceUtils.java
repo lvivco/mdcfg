@@ -4,7 +4,6 @@
 package org.mdcfg.utils;
 
 import org.mdcfg.exceptions.MdcException;
-import org.apache.commons.lang3.tuple.Pair;
 import org.mdcfg.model.Config;
 
 import java.util.LinkedHashMap;

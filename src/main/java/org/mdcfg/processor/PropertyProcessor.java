@@ -4,10 +4,9 @@
 package org.mdcfg.processor;
 
 import org.mdcfg.exceptions.MdcException;
+import org.mdcfg.utils.Pair;
 import org.mdcfg.utils.SourceUtils;
-import org.apache.commons.lang3.StringUtils;
-import org.apache.commons.lang3.math.NumberUtils;
-import org.apache.commons.lang3.tuple.Pair;
+import org.mdcfg.utils.StringUtils;
 import org.mdcfg.model.*;
 
 import java.util.*;
@@ -75,7 +74,7 @@ public class PropertyProcessor {
         boolean isRange = value.contains(RANGE_SIGN);
         boolean isNumeric = Arrays.stream(NUMERIC_SPLITERATOR_PATTERN.split(value))
                 .filter(StringUtils::isNotBlank)
-                .allMatch(NumberUtils::isCreatable);
+                .allMatch(StringUtils::isNumber);
         if(isList){
             key = key.replace(LIST_SIGN, "");
         }

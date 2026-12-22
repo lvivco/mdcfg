@@ -7,14 +7,14 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JavaType;
-import org.apache.commons.lang3.tuple.Pair;
 import org.mdcfg.builder.MdcCallback;
 import org.mdcfg.exceptions.MdcException;
 import org.mdcfg.model.Property;
 import org.mdcfg.model.Config;
 import org.mdcfg.processor.Processor;
 import org.mdcfg.source.Source;
-import org.apache.commons.lang3.StringUtils;
+import org.mdcfg.utils.Pair;
+import org.mdcfg.utils.StringUtils;
 
 import java.util.*;
 import java.util.function.Function;
@@ -671,7 +671,7 @@ public class MdcProvider {
         if(mapString == null){
             return null; //NOSONAR
         }
-        if(StringUtils.isNotEmpty(mapString)) {
+        if(!mapString.isEmpty()) {
             return Arrays.stream(mapString.split("\n"))
                     .filter(StringUtils::isNotBlank)
                     .map(v -> v.split(":"))
@@ -826,14 +826,14 @@ public class MdcProvider {
         }
 
         List<T> result = new ArrayList<>();
-        if(StringUtils.isNotEmpty(listString)) {
+        if(!listString.isEmpty()) {
             for (String k: COMMA_PATTERN.split(listString)) {
-                String item = StringUtils.trim(k);
+                String item = k.trim();
                 Matcher m = REFERENCE_PATTERN.matcher(item);
                 while (m.find()) {
                     Pair<String, String> ref = getRef(m.group(1));
-                    if(ref != null && ref.getLeft().equals(REF_TYPE_MDC)) {
-                        result.add(itemReader.apply(context, ref.getRight()));
+                    if(ref != null && ref.getKey().equals(REF_TYPE_MDC)) {
+                        result.add(itemReader.apply(context, ref.getValue()));
                     }
                 }
             }
@@ -899,11 +899,11 @@ public class MdcProvider {
     private String getRefValue(MdcContext context, String refKeyGroup) throws MdcException {
         Pair<String, String> ref = getRef(refKeyGroup);
         if(ref != null) {
-            switch (ref.getLeft()){
+            switch (ref.getKey()){
                 case REF_TYPE_MDC:
-                    return getString(context, ref.getRight());
+                    return getString(context, ref.getValue());
                 case REF_TYPE_CTX:
-                    return getCtxStringValue(context, ref.getRight());
+                    return getCtxStringValue(context, ref.getValue());
                 default:
                     return null;
             }
@@ -965,9 +965,9 @@ public class MdcProvider {
     }
 
     private static <T> List<T> stringToList(Function<String, T> converter, String listString) {
-        if(StringUtils.isNotEmpty(listString)) {
+        if(!listString.isEmpty()) {
             return Arrays.stream(COMMA_PATTERN.split(listString))
-                    .map(StringUtils::trim)
+                    .map(String::trim)
                     .map(converter)
                     .collect(Collectors.toList());
         }
